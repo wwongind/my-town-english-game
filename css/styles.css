@@ -1,0 +1,1276 @@
+/* ==========================================================================
+   My Town (My Little Island 3 - Unit 4) — Application Styles
+   Mobile-first, responsive across 320px / 768px / 1024px / 1440px
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  color: var(--ink-primary);
+  background: linear-gradient(180deg, var(--bg-sky-top) 0%, var(--bg-sky-bottom) 38%, var(--bg-cream) 100%);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  color: inherit;
+  border: none;
+  background: none;
+}
+
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  margin: 0;
+  line-height: 1.2;
+}
+
+p {
+  margin: 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   App Shell & Header
+   ========================================================================== */
+
+.app-shell {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.topbar {
+  background: var(--bg-surface);
+  border: 3px solid var(--ink-primary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-toy);
+  padding: var(--space-3) var(--space-4);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.brand-badge {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background: var(--color-sun);
+  border: 3px solid var(--ink-primary);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.brand-badge svg {
+  width: 32px;
+  height: 32px;
+}
+
+.brand-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.brand-sub {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.topbar-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Tactile Toy Buttons */
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-pill);
+  border: 2.5px solid var(--ink-primary);
+  background: var(--bg-cream);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  box-shadow: 0 3px 0 var(--ink-primary);
+  transition: transform 0.14s var(--ease-bounce), background-color 0.15s ease;
+}
+
+.pill-btn:hover {
+  background: var(--color-sun-soft);
+  transform: translateY(-1px);
+}
+
+.pill-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--ink-primary);
+}
+
+.pill-btn[aria-pressed="true"] {
+  background: var(--color-sky);
+  color: var(--ink-inverse);
+}
+
+.pill-btn--star {
+  background: var(--color-sun-soft);
+}
+
+.pill-btn--star svg {
+  width: 22px;
+  height: 22px;
+}
+
+.pill-btn--guide {
+  background: var(--color-leaf-soft);
+}
+
+.pill-btn--primary {
+  background: var(--color-sky);
+  color: var(--ink-inverse);
+  font-size: 1.05rem;
+  min-height: 52px;
+  padding: var(--space-2) var(--space-5);
+}
+
+.pill-btn--primary:hover {
+  background: var(--color-sky-dark);
+}
+
+.pill-btn--sun {
+  background: var(--color-sun);
+  color: var(--ink-primary);
+  font-size: 1.05rem;
+  min-height: 52px;
+  padding: var(--space-2) var(--space-5);
+}
+
+.pill-btn--sun:hover {
+  background: #ffd147;
+}
+
+.pill-btn--coral {
+  background: #d43f37;
+  color: #ffffff;
+  font-size: 1.05rem;
+  min-height: 52px;
+  padding: var(--space-2) var(--space-5);
+}
+
+.pill-btn--coral:hover {
+  background: var(--color-coral-dark);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   Activity Navigation Dock
+   ========================================================================== */
+
+.activity-nav {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+}
+
+.nav-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  border: 3px solid var(--ink-primary);
+  background: var(--bg-surface);
+  box-shadow: 0 4px 0 var(--ink-primary);
+  text-align: left;
+  min-height: 70px;
+  transition: transform 0.16s var(--ease-bounce), background-color 0.16s ease;
+}
+
+.nav-card:hover {
+  transform: translateY(-2px);
+}
+
+.nav-card:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--ink-primary);
+}
+
+.nav-card.is-active {
+  transform: translateY(-2px);
+}
+
+.nav-card[data-accent="sky"].is-active { background: var(--color-sky-soft); }
+.nav-card[data-accent="coral"].is-active { background: var(--color-coral-soft); }
+.nav-card[data-accent="leaf"].is-active { background: var(--color-leaf-soft); }
+.nav-card[data-accent="sun"].is-active { background: var(--color-sun-soft); }
+.nav-card[data-accent="teal"].is-active { background: var(--color-teal-soft); }
+
+.nav-card__icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  background: var(--bg-cream);
+  border: 2px solid var(--ink-primary);
+}
+
+.nav-card__icon svg {
+  width: 32px;
+  height: 32px;
+}
+
+.nav-card__title {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.nav-card__sub {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+/* ==========================================================================
+   Main Stage Container
+   ========================================================================== */
+
+.stage-card {
+  background: var(--bg-surface);
+  border: 3px solid var(--ink-primary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-4);
+  min-height: 480px;
+  position: relative;
+}
+
+.stage-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-3);
+  border-bottom: 2px dashed var(--border-soft);
+}
+
+.stage-title {
+  font-size: 1.5rem;
+  color: var(--ink-primary);
+}
+
+.stage-subtitle {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  margin-top: 2px;
+}
+
+.progress-dots {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.progress-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2.5px solid var(--ink-primary);
+  background: var(--bg-cream);
+  transition: transform 0.2s var(--ease-bounce), background-color 0.2s ease;
+}
+
+.progress-dot.is-done {
+  background: var(--color-sun);
+  transform: scale(1.1);
+}
+
+.progress-dot.is-current {
+  background: var(--color-sky);
+  transform: scale(1.2);
+}
+
+/* ==========================================================================
+   Activity 1: Interactive Town Map & Flashcard Viewer
+   ========================================================================== */
+
+.town-map-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.town-scene {
+  position: relative;
+  border-radius: var(--radius-lg);
+  border: 3px solid var(--ink-primary);
+  background: linear-gradient(180deg, #b8e7fc 0%, #dcf4ff 26%, #9be08e 26%, #7cc873 100%);
+  padding: 4.5rem var(--space-4) var(--space-4);
+  overflow: hidden;
+}
+
+/* Decorative Clouds & Sun */
+.scene-sun {
+  position: absolute;
+  top: 14px;
+  right: 22px;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #ffd147;
+  border: 3px solid var(--ink-primary);
+  box-shadow: 0 0 0 8px rgba(255, 209, 71, 0.28);
+  pointer-events: none;
+}
+
+.scene-cloud {
+  position: absolute;
+  top: 18px;
+  left: 6%;
+  width: 78px;
+  height: 28px;
+  background: #ffffff;
+  border-radius: var(--radius-pill);
+  border: 2.5px solid #a8d5ef;
+  opacity: 0.92;
+  pointer-events: none;
+  animation: floatCloud 18s ease-in-out infinite alternate;
+}
+
+.scene-cloud--two {
+  top: 34px;
+  left: 36%;
+  width: 62px;
+  height: 22px;
+  animation-duration: 24s;
+}
+
+/* Town Road Strip */
+.town-road-band {
+  position: relative;
+  margin: var(--space-3) calc(-1 * var(--space-4));
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-road);
+  border-top: 4px solid #3c4856;
+  border-bottom: 4px solid #3c4856;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+.town-road-band::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 4px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--bg-road-line) 0 24px,
+    transparent 24px 44px
+  );
+  transform: translateY(-50%);
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.town-row {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+}
+
+.map-spot {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.88);
+  border: 3px solid var(--ink-primary);
+  box-shadow: 0 4px 0 rgba(28, 49, 68, 0.25);
+  transition: transform 0.18s var(--ease-bounce), background-color 0.15s ease;
+}
+
+.map-spot:hover {
+  transform: translateY(-4px) scale(1.03);
+  background: #ffffff;
+}
+
+.map-spot:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.map-spot.is-selected {
+  background: var(--color-sun-soft);
+  box-shadow: 0 0 0 4px var(--color-sun), 0 4px 0 var(--ink-primary);
+}
+
+.map-spot.is-visited::after {
+  content: '★';
+  position: absolute;
+  top: -10px;
+  right: -8px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--color-sun);
+  border: 2.5px solid var(--ink-primary);
+  color: var(--ink-primary);
+  font-size: 0.9rem;
+  display: grid;
+  place-items: center;
+}
+
+.map-spot--vehicle {
+  min-width: 140px;
+  background: rgba(255, 251, 242, 0.95);
+}
+
+.map-spot__art {
+  width: 100%;
+  max-width: 132px;
+  height: 92px;
+  display: grid;
+  place-items: center;
+}
+
+.map-spot__art svg {
+  width: 100%;
+  height: 100%;
+}
+
+.map-spot__label {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  text-align: center;
+}
+
+/* Word Spotlight Panel */
+.spotlight-panel {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  align-items: center;
+  background: var(--bg-cream);
+  border: 3px solid var(--ink-primary);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+}
+
+.spotlight-art {
+  width: 170px;
+  height: 140px;
+  margin: 0 auto;
+  background: var(--bg-surface);
+  border: 3px solid var(--ink-primary);
+  border-radius: var(--radius-md);
+  padding: var(--space-2);
+  display: grid;
+  place-items: center;
+}
+
+.spotlight-art svg {
+  width: 100%;
+  height: 100%;
+}
+
+.spotlight-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  text-align: center;
+}
+
+.spotlight-word {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.spotlight-vi {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.spotlight-sentence {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--color-sky-dark);
+  background: var(--color-sky-soft);
+  border: 2px solid #a8d5f7;
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-4);
+}
+
+.spotlight-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+/* ==========================================================================
+   Activity 2: Listen & Find
+   ========================================================================== */
+
+.prompt-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  background: var(--color-sun-soft);
+  border: 3px solid var(--ink-primary);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  margin-bottom: var(--space-5);
+  text-align: center;
+}
+
+.speaker-hero {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--color-sky);
+  color: var(--ink-inverse);
+  border: 3.5px solid var(--ink-primary);
+  box-shadow: 0 5px 0 var(--ink-primary);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: transform 0.15s var(--ease-bounce);
+}
+
+.speaker-hero:hover {
+  transform: scale(1.06);
+  background: var(--color-sky-dark);
+}
+
+.speaker-hero:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--ink-primary);
+}
+
+.speaker-hero svg {
+  width: 36px;
+  height: 36px;
+}
+
+.speaker-hero.is-pulsing {
+  animation: pulseRing 1.6s infinite;
+}
+
+.prompt-text-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.prompt-english {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.prompt-vi {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4);
+}
+
+.choice-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  min-height: 170px;
+  border-radius: var(--radius-lg);
+  border: 3px solid var(--ink-primary);
+  background: var(--bg-cream);
+  box-shadow: 0 5px 0 var(--ink-primary);
+  transition: transform 0.16s var(--ease-bounce), background-color 0.15s ease;
+}
+
+.choice-card:hover:not(:disabled) {
+  transform: translateY(-4px);
+  background: #ffffff;
+}
+
+.choice-card:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--ink-primary);
+}
+
+.choice-card__art {
+  width: 140px;
+  height: 112px;
+  display: grid;
+  place-items: center;
+}
+
+.choice-card__art svg {
+  width: 100%;
+  height: 100%;
+}
+
+.choice-card__label {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.choice-card.is-correct {
+  background: var(--color-leaf-soft);
+  border-color: var(--color-leaf-dark);
+  box-shadow: 0 0 0 4px var(--color-leaf), 0 5px 0 var(--color-leaf-dark);
+  animation: popCelebrate 0.45s var(--ease-bounce);
+}
+
+.choice-card.is-wrong {
+  background: var(--color-coral-soft);
+  animation: gentleWobble 0.4s ease;
+}
+
+/* Feedback Toast Banner */
+.feedback-bar {
+  margin-top: var(--space-4);
+  min-height: 56px;
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.feedback-bar--neutral {
+  background: var(--bg-cream);
+  border: 2px dashed var(--border-strong);
+  color: var(--ink-secondary);
+}
+
+.feedback-bar--success {
+  background: var(--color-leaf-soft);
+  border: 3px solid var(--color-leaf-dark);
+  color: var(--color-leaf-dark);
+}
+
+.feedback-bar--hint {
+  background: var(--color-orange-soft);
+  border: 3px solid var(--color-orange-dark);
+  color: var(--color-orange-dark);
+}
+
+/* ==========================================================================
+   Activity 3: Where Do They Work?
+   ========================================================================== */
+
+.worker-stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.worker-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-5);
+  background: var(--color-leaf-soft);
+  border: 3px solid var(--ink-primary);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+}
+
+.worker-avatar {
+  width: 132px;
+  height: 132px;
+  flex-shrink: 0;
+}
+
+.worker-avatar svg {
+  width: 100%;
+  height: 100%;
+}
+
+.speech-bubble {
+  position: relative;
+  background: var(--bg-surface);
+  border: 3px solid var(--ink-primary);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  max-width: 520px;
+  box-shadow: var(--shadow-sm);
+}
+
+.speech-bubble__tag {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-sun);
+  border: 2px solid var(--ink-primary);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: var(--space-2);
+}
+
+.sentence-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.sentence-chip {
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--color-sky-soft);
+  border: 2px solid var(--color-sky);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--ink-primary);
+}
+
+/* ==========================================================================
+   Activity 4: Drive the Town (Bus & Taxi)
+   ========================================================================== */
+
+.drive-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.vehicle-switcher {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.drive-map {
+  position: relative;
+  border-radius: var(--radius-lg);
+  border: 3px solid var(--ink-primary);
+  background: linear-gradient(180deg, #c6ecfe 0%, #e7f7ff 28%, #98df8c 28%, #7ac871 100%);
+  padding: var(--space-4);
+  overflow: hidden;
+}
+
+.drive-buildings-top,
+.drive-buildings-bottom {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+  position: relative;
+  z-index: 2;
+}
+
+.drive-road {
+  position: relative;
+  height: 92px;
+  margin: var(--space-4) calc(-1 * var(--space-4));
+  background: var(--bg-road);
+  border-top: 4px solid #3c4856;
+  border-bottom: 4px solid #3c4856;
+}
+
+.drive-road::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 4px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--bg-road-line) 0 26px,
+    transparent 26px 46px
+  );
+  transform: translateY(-50%);
+}
+
+.road-vehicle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 112px;
+  height: 84px;
+  transform: translate(-50%, -56%);
+  transition: left 0.85s var(--ease-smooth);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.road-vehicle.is-driving {
+  animation: engineBounce 0.25s infinite alternate;
+}
+
+.road-vehicle.is-flipped svg {
+  transform: scaleX(-1);
+}
+
+.road-vehicle svg {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.2s ease;
+}
+
+/* ==========================================================================
+   Activity 5: Phonics (W, Y, X) & Shape Town Builder
+   ========================================================================== */
+
+.subtabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.phonics-letter-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 78px;
+  height: 78px;
+  border-radius: var(--radius-md);
+  border: 3.5px solid var(--ink-primary);
+  font-family: var(--font-display);
+  font-size: 2.3rem;
+  font-weight: 700;
+  box-shadow: 0 4px 0 var(--ink-primary);
+}
+
+.phonics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+}
+
+.shape-builder-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+  align-items: center;
+}
+
+.shape-blueprint {
+  background: var(--bg-cream);
+  border: 3px solid var(--ink-primary);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  display: grid;
+  place-items: center;
+}
+
+.shape-blueprint svg {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+}
+
+.shape-tray {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+}
+
+.shape-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  border: 3px solid var(--ink-primary);
+  background: var(--bg-surface);
+  box-shadow: 0 4px 0 var(--ink-primary);
+  font-family: var(--font-display);
+  font-weight: 700;
+  transition: transform 0.15s var(--ease-bounce);
+}
+
+.shape-btn:hover {
+  transform: translateY(-3px);
+  background: var(--color-sun-soft);
+}
+
+.shape-btn svg {
+  width: 64px;
+  height: 64px;
+}
+
+/* ==========================================================================
+   Round Complete Celebration Card
+   ========================================================================== */
+
+.celebration-card {
+  text-align: center;
+  padding: var(--space-6) var(--space-4);
+  background: var(--color-sun-soft);
+  border: 3px solid var(--ink-primary);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.celebration-stars {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.celebration-stars svg {
+  width: 48px;
+  height: 48px;
+  animation: popCelebrate 0.6s var(--ease-bounce) backwards;
+}
+
+.celebration-stars svg:nth-child(2) { animation-delay: 0.12s; }
+.celebration-stars svg:nth-child(3) { animation-delay: 0.24s; }
+
+/* ==========================================================================
+   Modal Dialogs (Sticker Book & Parent/Teacher Guide)
+   ========================================================================== */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(28, 49, 68, 0.52);
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+  z-index: 100;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal-dialog {
+  width: 100%;
+  max-width: 680px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--bg-surface);
+  border: 3.5px solid var(--ink-primary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-5);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 2px dashed var(--border-soft);
+  margin-bottom: var(--space-4);
+}
+
+.sticker-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+}
+
+.sticker-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  border: 2.5px solid var(--ink-primary);
+  background: var(--bg-cream);
+  text-align: center;
+}
+
+.sticker-tile.is-locked {
+  opacity: 0.52;
+  filter: grayscale(0.95);
+  border-style: dashed;
+}
+
+.sticker-tile__art {
+  width: 84px;
+  height: 70px;
+}
+
+.sticker-tile__art svg {
+  width: 100%;
+  height: 100%;
+}
+
+.guide-section {
+  margin-bottom: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--bg-cream);
+  border: 2px solid var(--border-soft);
+}
+
+.guide-section h3 {
+  font-size: 1.05rem;
+  margin-bottom: var(--space-2);
+  color: var(--color-sky-dark);
+}
+
+.guide-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-size: 0.95rem;
+}
+
+/* Confetti Layer */
+.confetti-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 200;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1.5px solid var(--ink-primary);
+  animation: confettiFall 1.3s ease-out forwards;
+}
+
+/* Helper class for Vietnamese translation toggle */
+body.hide-vi .vi-hint {
+  display: none !important;
+}
+
+/* ==========================================================================
+   Animations
+   ========================================================================== */
+
+@keyframes floatCloud {
+  from { transform: translateX(0); }
+  to { transform: translateX(28px); }
+}
+
+@keyframes pulseRing {
+  0% { box-shadow: 0 5px 0 var(--ink-primary), 0 0 0 0 rgba(37, 137, 216, 0.5); }
+  70% { box-shadow: 0 5px 0 var(--ink-primary), 0 0 0 14px rgba(37, 137, 216, 0); }
+  100% { box-shadow: 0 5px 0 var(--ink-primary), 0 0 0 0 rgba(37, 137, 216, 0); }
+}
+
+@keyframes popCelebrate {
+  0% { transform: scale(0.85); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+@keyframes gentleWobble {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+@keyframes engineBounce {
+  from { transform: translate(-50%, -56%); }
+  to { transform: translate(-50%, -61%); }
+}
+
+@keyframes confettiFall {
+  0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(85vh) rotate(540deg); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Mobile -> Tablet 768px -> Desktop 1024px+)
+   ========================================================================== */
+
+@media (max-width: 600px) {
+  .town-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .drive-buildings-top,
+  .drive-buildings-bottom {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-2);
+  }
+
+  .drive-map .map-spot {
+    padding: var(--space-1);
+  }
+
+  .drive-map .map-spot__art {
+    height: 62px;
+  }
+
+  .drive-map .map-spot__label {
+    font-size: 0.75rem;
+  }
+
+  .phonics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-title {
+    font-size: 1.15rem;
+  }
+
+  .stage-title {
+    font-size: 1.25rem;
+  }
+
+  .prompt-english {
+    font-size: 1.25rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .app-shell {
+    padding: var(--space-5);
+  }
+
+  .activity-nav {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .nav-card {
+    flex-direction: column;
+    text-align: center;
+    padding: var(--space-3) var(--space-2);
+  }
+
+  .spotlight-panel {
+    grid-template-columns: 200px 1fr;
+  }
+
+  .spotlight-body {
+    text-align: left;
+    align-items: flex-start;
+  }
+
+  .spotlight-actions {
+    justify-content: flex-start;
+  }
+
+  .choice-grid--4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .choice-grid--3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .shape-builder-layout {
+    grid-template-columns: 1.1fr 0.9fr;
+  }
+
+  .sticker-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

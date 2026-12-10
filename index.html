@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Town — English Game (My Little Island 3, Unit 4)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar" role="banner">
+      <div class="brand">
+        <div class="brand-badge" id="brand-icon" aria-hidden="true"></div>
+        <div>
+          <h1 class="brand-title">My Town Adventure</h1>
+          <p class="brand-sub">My Little Island 3 • Unit 4 <span class="vi-hint">• Tiếng Anh Mầm Non</span></p>
+        </div>
+      </div>
+
+      <div class="topbar-controls" role="toolbar" aria-label="Game controls">
+        <button type="button" class="pill-btn pill-btn--star" id="btn-stickers" aria-label="Open Star and Sticker Book">
+          <span id="star-icon-wrap" aria-hidden="true"></span>
+          <span id="star-count">0</span>
+          <span class="vi-hint">Sao</span>
+        </button>
+
+        <button type="button" class="pill-btn" id="btn-sound" aria-pressed="false" aria-label="Toggle sound and voice">
+          <span id="sound-label">🔊 Sound On</span>
+        </button>
+
+        <button type="button" class="pill-btn" id="btn-slow" aria-pressed="false" aria-label="Toggle slow pronunciation speed">
+          <span id="slow-label">🐇 Normal</span>
+        </button>
+
+        <button type="button" class="pill-btn" id="btn-vi" aria-pressed="true" aria-label="Toggle Vietnamese hints">
+          <span>🇻🇳 Gợi ý VN</span>
+        </button>
+
+        <button type="button" class="pill-btn pill-btn--guide" id="btn-guide" aria-label="Open Teacher and Parent Guide">
+          <span>📘 Phụ huynh / GV</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 5 Activity Navigation Cards -->
+    <nav class="activity-nav" id="activity-nav" aria-label="Town activities"></nav>
+
+    <!-- Main Interactive Game Stage -->
+    <main class="stage-card" id="game-stage" aria-live="polite"></main>
+  </div>
+
+  <!-- Confetti Layer -->
+  <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+
+  <!-- Sticker Book Modal -->
+  <div class="modal-backdrop" id="modal-stickers" hidden role="dialog" aria-modal="true" aria-labelledby="stickers-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 id="stickers-title">My Town Sticker Book ⭐</h2>
+          <p class="stage-subtitle vi-hint">Cứ mỗi 2 ngôi sao, bé mở khóa thêm 1 nhãn dán thị trấn!</p>
+        </div>
+        <button type="button" class="pill-btn" data-close-modal="modal-stickers" aria-label="Close sticker book">✕ Đóng</button>
+      </div>
+      <div class="sticker-grid" id="sticker-grid"></div>
+    </div>
+  </div>
+
+  <!-- Parent & Teacher Guide Modal -->
+  <div class="modal-backdrop" id="modal-guide" hidden role="dialog" aria-modal="true" aria-labelledby="guide-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 id="guide-title">Hướng Dẫn Giáo Viên &amp; Phụ Huynh</h2>
+          <p class="stage-subtitle">Giáo trình: Pearson My Little Island 3 — Unit 4: My Town</p>
+        </div>
+        <button type="button" class="pill-btn" data-close-modal="modal-guide" aria-label="Close guide">✕ Đóng</button>
+      </div>
+
+      <section class="guide-section">
+        <h3>1. Từ vựng trọng tâm (8 Key Words)</h3>
+        <ul class="guide-list">
+          <li><strong>Địa điểm (Places):</strong> fire station (trạm cứu hỏa), hospital (bệnh viện), police station (đồn cảnh sát), post office (bưu điện), school (trường học), store (cửa hàng).</li>
+          <li><strong>Phương tiện (Vehicles):</strong> bus (xe buýt), taxi (xe taxi).</li>
+        </ul>
+      </section>
+
+      <section class="guide-section">
+        <h3>2. Mẫu câu mục tiêu (Language Structures)</h3>
+        <ul class="guide-list">
+          <li><strong>Hỏi &amp; đáp nơi làm việc:</strong> <em>"Where does your dad/mom work?"</em> → <em>"He/She works at the fire station / hospital."</em></li>
+          <li><strong>Nhận diện:</strong> <em>"This is a bus. Beep, beep!"</em> / <em>"This is a taxi."</em></li>
+          <li><strong>Giá trị sống (Values):</strong> <em>Ask for help</em> — Biết nhờ sự giúp đỡ từ cảnh sát, bác sĩ, lính cứu hỏa, cô giáo.</li>
+        </ul>
+      </section>
+
+      <section class="guide-section">
+        <h3>3. Phonics &amp; Toán (Cross-Curricular)</h3>
+        <ul class="guide-list">
+          <li><strong>Phonics Unit 4:</strong> Âm đầu <strong>w</strong> (window, windy, water), âm đầu <strong>y</strong> (yellow, yo-yo, yarn), âm giữa/cuối <strong>x</strong> (taxi, box, six).</li>
+          <li><strong>Toán (Math):</strong> Nhận diện các tòa nhà &amp; xe tạo từ hình khối (triangle, square, rectangle, circle).</li>
+        </ul>
+      </section>
+
+      <section class="guide-section">
+        <h3>4. Gợi ý tương tác cùng bé (TPR Actions)</h3>
+        <ul class="guide-list">
+          <li>Bật nút <strong>🐢 Slow</strong> nếu bé mới làm quen để máy đọc chậm, rõ từng âm.</li>
+          <li>Khuyến khích bé làm động tác <strong>Beep horn</strong> (bấm còi), <strong>Drive</strong> (xoay vô lăng), <strong>Point</strong> (chỉ tay) và lặp lại to câu tiếng Anh sau mỗi lần chạm.</li>
+          <li>Có thể tắt <strong>🇻🇳 Gợi ý VN</strong> để bé tắm ngôn ngữ hoàn toàn bằng tiếng Anh.</li>
+        </ul>
+      </section>
+
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.75rem; margin-top:1rem;">
+        <button type="button" class="pill-btn" id="btn-reset-progress">🔄 Đặt lại số sao (Reset)</button>
+        <button type="button" class="pill-btn pill-btn--primary" data-close-modal="modal-guide">Bắt đầu chơi!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts (classic defer so file:// and http:// both work seamlessly) -->
+  <script defer src="js/data.js"></script>
+  <script defer src="js/illustrations.js"></script>
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/games.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
